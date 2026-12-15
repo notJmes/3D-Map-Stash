@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#2b2622"/>
+      <stop offset="1" stop-color="#141210"/>
+    </radialGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a6b"/>
+      <stop offset="1" stop-color="#f2602a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff7a45" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#ff7a45" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(1.12) translate(-256 -274)">
+    <!-- open box -->
+    <path d="M156 286 L256 336 L256 426 L156 376 Z" fill="#3a342e"/>
+    <path d="M256 336 L356 286 L356 376 L256 426 Z" fill="#4a423a"/>
+    <path d="M256 236 L356 286 L256 336 L156 286 Z" fill="#0f0d0c"/>
+    <ellipse cx="256" cy="292" rx="70" ry="34" fill="url(#glow)"/>
+    <path d="M256 236 L356 286 L256 336 L156 286 Z M156 286 L156 376 L256 426 L356 376 L356 286 M256 336 L256 426"
+          fill="none" stroke="#f3efe8" stroke-opacity=".85" stroke-width="9" stroke-linejoin="round"/>
+    <!-- pin dropping into it -->
+    <path d="M256 300 C236 262 202 236 202 188 A54 54 0 1 1 310 188 C310 236 276 262 256 300 Z"
+          fill="url(#pin)" stroke="#141210" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="256" cy="188" r="21" fill="#141210"/>
+  </g>
+</svg>

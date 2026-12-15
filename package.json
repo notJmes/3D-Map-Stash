@@ -1,0 +1,17 @@
+{
+  "name": "item-finder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tag where things are in a 3D scan of your room, then search for them.",
+  "type": "module",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "minisearch": "7.2.0",
+    "three": "0.187.0",
+    "yaml": "2.9.1"
+  }
+}

@@ -1,0 +1,15 @@
+services:
+  item-finder:
+    build: .
+    image: item-finder:latest
+    container_name: item-finder
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data
+    environment:
+      - MAX_UPLOAD_MB=2048
+      # Run as your own user so files in ./data stay editable by you:
+      # set PUID/PGID in a .env file next to this one (see README).
+    user: "${PUID:-1000}:${PGID:-1000}"

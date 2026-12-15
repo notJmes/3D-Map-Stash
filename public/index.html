@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Item Finder</title>
+<meta name="theme-color" content="#1b1917">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Item Finder">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three/build/three.module.js",
+  "three/addons/": "/vendor/three/examples/jsm/",
+  "minisearch": "/vendor/minisearch/es/index.js"
+} }
+</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D scan of the room. Drag to look around."></canvas>
+<div id="pins" class="pins" aria-label="Tagged items"></div>
+
+<header class="top">
+  <div class="title">
+    <h1 id="roomName">Item Finder</h1>
+    <p id="roomSub">Loading…</p>
+  </div>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Find an item…  ( / )" autocomplete="off" spellcheck="false"
+      aria-label="Search items" aria-controls="results" aria-expanded="false" role="combobox">
+    <ul id="results" class="results" role="listbox" hidden></ul>
+  </div>
+  <div class="topbtns">
+    <button id="bItems" class="chip">Items <span id="itemCount" class="count">0</span></button>
+    <button id="bScans" class="chip">Scans</button>
+  </div>
+</header>
+
+<div class="hint" id="hint"></div>
+
+<nav class="bar" role="toolbar" aria-label="View controls" id="bar">
+  <button id="bHome" title="Home view (R)">Home</button>
+  <button id="bTop" title="View from above">Top</button>
+  <div class="sep"></div>
+  <button id="bTag" class="accent" aria-pressed="false" title="Tag an item (T)">+ Tag item</button>
+  <button id="bPins" aria-pressed="true" title="Show tags (M)">Tags</button>
+  <button id="bHelp" aria-label="Show controls">?</button>
+</nav>
+
+<div class="peek" id="peek" hidden><span id="peekText"></span><button class="btn primary" id="peekBtn">Show</button></div>
+<aside class="panel" id="panel" aria-live="polite" hidden>
+  <button class="x" id="panelClose" aria-label="Close panel">×</button>
+  <button class="x mini" id="panelMin" aria-label="Hide panel to see the room">⌄</button>
+  <div id="panelBody"></div>
+</aside>
+
+<div class="help" id="help" role="dialog" aria-modal="true" aria-labelledby="helpT">
+  <div class="card">
+    <h2 id="helpT">Controls</h2>
+    <dl id="helpList"></dl>
+    <button class="close" id="helpClose">Got it</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="loader" id="loader">
+  <div class="track"><div class="fill"></div></div>
+  <span id="loadText">Loading…</span>
+</div>
+
+<input type="file" id="scanFile" accept=".ply,.splat,.spz" hidden>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
