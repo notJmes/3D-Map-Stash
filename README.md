@@ -7,7 +7,7 @@ You can load your own 3D scan as a `.ply`, `.spz` or `.splat` file. I made mine 
 
 ## Locating an item
 
-![Locating an item](.github/assets/locate.gif)
+![Locating an item](img/locate.gif)
 
 ## Run it
 
@@ -37,7 +37,7 @@ PGID=1001
 
 ### Taging an item
 
-![Tagging an item](.github/assets/tag.gif)
+![Tagging an item](img/tag.gif)
 
 ### On a phone
 
